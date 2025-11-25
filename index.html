@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Nathania & Aji</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: Arial, sans-serif;
+        }
+        .page1 {
+            height: 100svh; /* Gunakan svh untuk konsistensi di semua HP, mencegah potongan */
+            background-image: url('https://net-purple-crzkonbk9p.edgeone.app/sugeng%20set%20online.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            position: relative;
+            /* padding-bottom: 50px; dihapus agar tombol lebih dekat ke bawah */
+            opacity: 1;
+            transition: opacity 1s ease-in-out;
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .page1.fade-out {
+            opacity: 0;
+        }
+        .page1 .open-button {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            background: #0074d9;
+            color: #fff;
+            border: 3px solid #fff;
+            border-radius: 15px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: pulse 2s infinite;
+            margin-top: 152px;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .page1 .open-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+        .page1 .open-button:hover {
+            background: #0056b3;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+            transform: scale(1.05);
+        }
+        .page1 .open-button:hover::before {
+            left: 100%;
+        }
+        .page2 {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .page2.fade-in {
+            opacity: 1;
+        }
+        .scroll-container {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            height: 100svh; /* Penuh viewport tanpa potongan */
+        }
+        .page {
+            min-height: 100svh; /* Konsisten dengan svh */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInUp 1s ease-in-out;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .page .links {
+            position: absolute;
+            bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .page .link {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 16px;
+            text-align: center;
+            transition: background 0.3s ease;
+        }
+        .page .link:hover {
+            background: rgba(0, 0, 0, 0.9);
+        }
+        .rsvp-page {
+            min-height: 100svh; /* Konsisten */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: #001f3f;
+            color: white;
+            box-sizing: border-box;
+            animation: fadeInUp 1s ease-in-out;
+        }
+        .form-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+            width: 100%;
+            margin-bottom: 20px;
+            animation: fadeInUp 1.2s ease-in-out;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        input[type="text"], textarea {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+        input[type="text"]:focus, textarea:focus {
+            border-color: #0074d9;
+        }
+        textarea {
+            height: 80px;
+            resize: vertical;
+        }
+        .radio-group {
+            display: flex;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        .radio-group label {
+            margin: 0 15px;
+            font-size: 16px;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            background: #0074d9;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            width: 100%;
+            max-width: 200px;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        .list {
+            margin-top: 20px;
+            text-align: left;
+            max-width: 400px;
+            width: 100%;
+            animation: fadeInUp 1.4s ease-in-out;
+        }
+        .list h3 {
+            margin-bottom: 10px;
+        }
+        .list ul {
+            list-style: none;
+            padding: 0;
+        }
+        .list li {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #0074d9;
+            animation: slideInLeft 0.5s ease-in-out;
+        }
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Media query untuk tablet dan HP dengan lebar sedang (misalnya Galaxy A12: 720px lebar) */
+        @media (max-width: 768px) {
+            .page, .rsvp-page, .page1 {
+                min-height: 90svh; /* Kurangi sedikit untuk ruang scroll jika perlu */
+            }
+            .form-container {
+                max-width: 90%;
+            }
+            .radio-group {
+                flex-direction: column;
+            }
+            .radio-group label {
+                margin: 5px 0;
+            }
+            .page .links {
+                bottom: 10px;
+                gap: 5px;
+            }
+            .page .link {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+            .page1 .open-button {
+                padding: 12px 25px;
+                font-size: 16px;
+                margin-top: 76px; /* Kurangi margin untuk mobile */
+            }
+            .page1 {
+                /* padding-bottom: 30px; juga dihapus di media query untuk konsistensi */
+            }
+        }
+
+        /* Media query untuk HP dengan tinggi tinggi (misalnya Galaxy A12: 1600px tinggi) */
+        @media (max-width: 768px) and (max-height: 1700px) {
+            .page, .rsvp-page, .page1 {
+                min-height: 85svh; /* Kurangi lebih untuk menghindari potongan */
+            }
+            .scroll-container {
+                height: 95svh; /* Hampir penuh, biarkan scroll menangani */
+            }
+            .page1 .open-button {
+                margin-top: 50px; /* Kurangi drastis agar tombol tidak terpotong */
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            .page1 {
+                /* padding-bottom: 20px; juga dihapus */
+            }
+            .form-container {
+                padding: 15px;
+            }
+            .list {
+                max-width: 90%;
+            }
+        }
+
+        /* Media query untuk HP kecil (misalnya iPhone SE: 375px lebar) */
+        @media (max-width: 480px) {
+            .page, .rsvp-page, .page1 {
+                min-height: 80svh; /* Kurangi lebih untuk layar kecil */
+            }
+            .page1 .open-button {
+                padding: 10px 20px;
+                font-size: 14px;
+                margin-top: 40px;
+            }
+            .page1 {
+                /* padding-bottom: 20px; juga dihapus */
+            }
+            .form-container {
+                padding: 15px;
+                max-width: 95%;
+            }
+            .radio-group label {
+                font-size: 14px;
+            }
+            .page .link {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+            .list {
+                max-width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Audio untuk lagu MP4 sebagai background music -->
+    <audio id="background-music" loop>
+        <source src="Westlife - Beautiful in white (Lyrics).mp3" type="audi">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <!-- Halaman 1: Gambar pertama dengan tombol -->
+    <div id="page1" class="page1">
+        <button class="open-button" onclick="showPage2()">Buka Undangan</button>
+    </div>
+
+    <!-- Halaman 2: Scroll container dengan halaman lainnya -->
+    <div id="page2" class="page2">
+        <div class="scroll-container">
+            <!-- Page 2: Gambar sugeng 1.jpg -->
+            <div class="page" style="background-image: url('https://racial-aqua-r0qec3locu.edgeone.app/sugeng%201.jpg');"></div>
+
+            <!-- Page 3: Gambar sugeng 2.jpg dengan link lokasi akad dan resepsi -->
+            <div class="page" style="background-image: url('https://prior-ivory-dkz2n79rh1.edgeone.app/sugeng%202.jpg');">
+                <div class="links">
+                    <a href="https://www.google.com/maps/place/Hotel+Montana+Dua+Malang/@-7.9387743,112.6215872,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd629e11bd3cc51:0x7221e253d4e86ec1!8m2!3d-7.9387796!4d112.6241621!16s%2Fg%2F1v47p5x1?entry=ttu&g_ep=EgoyMDI1MTAyMC4wIKXMDSoASAFQAw%3D%3D" class="link" target="_blank">Lokasi Akad Nikah (Hotel Montana Dua Malang)</a>
+                    <a href="https://www.google.com/maps/place/MJR+Al+Hidayah+Mosque/@-7.9219749,112.6160652,17z/data=!3m1!4b1!4m6!3m5!1s0x2e78820022435b7f:0x8b75e0b0388ea138!8m2!3d-7.9219802!4d112.6186401!16s%2Fg%2F11c3pcsfgy?entry=ttu&g_ep=EgoyMDI1MTAyMC4wIKXMDSoASAFQAw%3D%3D" class="link" target="_blank">Lokasi Resepsi (MJR Al Hidayah Mosque)</a>
+                </div>
+            </div>
+
+            <!-- Page 4: RSVP - Total Reservasi -->
+            <div class="rsvp-page">
+                <h2>Total Reservasi</h2>
+                <div class="form-container">
+                    <div class="form-group">
+                        <input type="text" id="nameInput" placeholder="Nama Anda">
+                    </div>
+                    <div class="form-group">
+                        <div class="radio-group">
+                            <label><input type="radio" name="attendance" value="Hadir" checked> Hadir</label>
+                            <label><input type="radio" name="attendance" value="Tidak Hadir"> Tidak Hadir</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="messageInput" placeholder="Ucapan Anda (opsional)"></textarea>
+                    </div>
+                    <button onclick="addReservation()">Konfirmasi</button>
+                </div>
+                <div class="list">
+                    <h3>Daftar Reservasi (<span id="total">0</span> orang)</h3>
+                    <ul id="reservationList"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk menampilkan halaman 2 dan menyembunyikan halaman 1 dengan animasi, serta mulai musik
+        function showPage2() {
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const music = document.getElementById('background-music');
+            
+            // Tambahkan kelas fade-out untuk page1
+            page1.classList.add('fade-out');
+            
+            // Mulai musik saat tombol diklik
+            music.play();
+            
+            // Tunggu animasi selesai, lalu sembunyikan page1 dan tampilkan page2
+            setTimeout(() => {
+                page1.style.display = 'none';
+                page2.style.display = 'block';
+                // Tambahkan kelas fade-in untuk page2
+                setTimeout(() => {
+                    page2.classList.add('fade-in');
+                }, 10); // Sedikit delay untuk memicu animasi
+            }, 1000); // Durasi sesuai dengan transition (1s)
+        }
+
+        // Load daftar reservasi dari localStorage saat halaman load
+        window.onload = function() {
+            loadReservations();
+        };
+
+        function addReservation() {
+            const nameInput = document.getElementById('nameInput');
+            const messageInput = document.getElementById('messageInput');
+            const attendance = document.querySelector('input[name="attendance"]:checked').value;
+            const name = nameInput.value.trim();
+            const message = messageInput.value.trim();
+
+            if (name) {
+                let reservations = JSON.parse(localStorage.getItem('rsvpReservations')) || [];
+                reservations.push({ name, attendance, message });
+                localStorage.setItem('rsvpReservations', JSON.stringify(reservations));
+                nameInput.value = '';
+                messageInput.value = '';
+                loadReservations();
+            } else {
+                alert('Masukkan nama Anda!');
+            }
+        }
+
+        function loadReservations() {
+            const reservations = JSON.parse(localStorage.getItem('rsvpReservations')) || [];
+            const reservationList = document.getElementById('reservationList');
+            const total = document.getElementById('total');
+            reservationList.innerHTML = '';
+            reservations.forEach((res, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<strong>${res.name}</strong> - ${res.attendance}${res.message ? '<br><em>' + res.message + '</em>' : ''}`;
+                // Tambahkan animasi slide in dengan delay untuk setiap item
+                li.style.animationDelay = `${index * 0.1}s`;
+                reservationList.appendChild(li);
+            });
+            total.textContent = reservations.length;
+        }
+    </script>
+</body>
+</html>
